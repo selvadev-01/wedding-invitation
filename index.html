@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prasanth &amp; Hajira · Wedding Reception</title>
+<meta name="description" content="You are warmly invited to the wedding reception of Prasanth &amp; Hajira. Sunday, 13 December 2026, 6:00 PM onwards at Vinayaga Mahal, Thanjavur.">
+<meta property="og:title" content="Prasanth &amp; Hajira · Wedding Reception">
+<meta property="og:description" content="Sunday, 13 December 2026 · 6:00 PM onwards · Vinayaga Mahal, Thanjavur">
+<meta property="og:image" content="assets/art/couple.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121b14">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@400;500&family=Kavivanar&family=Noto+Sans+Tamil:wght@400;500&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/art/gate-door.webp">
+<link rel="preload" as="image" href="assets/art/hero.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flower" viewBox="-12 -12 24 24">
+    <g fill="currentColor">
+      <ellipse rx="3.3" ry="5.6" cy="-5.6"/>
+      <ellipse rx="3.3" ry="5.6" cy="-5.6" transform="rotate(72)"/>
+      <ellipse rx="3.3" ry="5.6" cy="-5.6" transform="rotate(144)"/>
+      <ellipse rx="3.3" ry="5.6" cy="-5.6" transform="rotate(216)"/>
+      <ellipse rx="3.3" ry="5.6" cy="-5.6" transform="rotate(288)"/>
+    </g>
+    <circle r="2.3" fill="#18200f"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13.2h.01M12 13.2h.01M16 13.2h.01M8 16.8h.01M12 16.8h.01" stroke-width="2"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s6.5-6.1 6.5-11.2a6.5 6.5 0 0 0-13 0c0 5.1 6.5 11.2 6.5 11.2z" fill="currentColor"/><circle cx="12" cy="10.2" r="2.4" fill="#121b14"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M7 11.5H5.5A1.5 1.5 0 0 0 4 13v6a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-6a1.5 1.5 0 0 0-1.5-1.5H17"/></g></symbol>
+  <symbol id="i-rule" viewBox="0 0 200 12"><path d="M0 6h86M114 6h86" stroke="currentColor" stroke-width="1" fill="none"/><path d="M100 1l5 5-5 5-5-5z" fill="#e4c173"/></symbol>
+</svg>
+
+<!-- language switch -->
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" class="is-on">EN</button>
+  <button type="button" data-lang="ta">தமிழ்</button>
+</div>
+
+<!-- background music -->
+<button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Background music">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 17.5V6.2l10-2.2v11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="6.6" cy="17.5" r="2.4" fill="currentColor"/>
+    <circle cx="16.6" cy="15.5" r="2.4" fill="currentColor"/>
+    <path class="music-off" d="M4 3.5l16 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+</button>
+<audio id="bgm" src="assets/audio/music.mp3" loop preload="none"></audio>
+
+<!-- ===================== GATE ===================== -->
+<div class="gate" id="gate">
+  <div class="stage" id="stage">
+    <div class="stage-view" aria-hidden="true">
+      <img class="sv-img" src="assets/art/hero.webp" alt="">
+      <div class="sv-glow"></div>
+    </div>
+
+    <div class="stage-front" id="stageFront">
+      <div class="doors">
+        <div class="door door-l"><img src="assets/art/gate-door.webp" alt=""><i class="door-shade"></i></div>
+        <div class="door door-r"><img src="assets/art/gate-door.webp" alt=""><i class="door-shade"></i></div>
+        <i class="seam"></i>
+      </div>
+      <img class="arch" src="assets/art/arch.webp" alt="">
+      <i class="ribbon ribbon-l"></i>
+      <i class="ribbon ribbon-r"></i>
+      <div class="knot">
+        <img class="bow" src="assets/art/bow.webp" alt="">
+        <button class="open-btn" id="openBtn" type="button">
+          <span class="open-label" data-en="Tap to begin" data-ta="திறக்க தொடவும்">Tap to begin</span>
+          <img src="assets/art/seal.webp" alt="">
+        </button>
+      </div>
+    </div>
+
+    <div class="gate-fx" id="gateFx" aria-hidden="true"><div class="rays"></div></div>
+  </div>
+</div>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- ===================== SHEET ===================== -->
+<main class="sheet" id="sheet">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <img class="hero-bg" src="assets/art/hero.webp" alt="">
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="arch-badge">
+        <svg class="arch-line" viewBox="0 0 120 150" aria-hidden="true">
+          <path pathLength="1" d="M8 150V62a52 52 0 0 1 104 0v88" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path pathLength="1" d="M15 150V62a45 45 0 0 1 90 0v88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".55"/>
+        </svg>
+        <svg class="arch-flower" aria-hidden="true"><use href="#i-flower"/></svg>
+        <div class="mono mono-lg" aria-hidden="true"><span class="mono-p">P</span><span class="mono-amp">&amp;</span><span class="mono-h">H</span></div>
+      </div>
+
+      <p class="eyebrow hero-eyebrow" data-en="Wedding Reception" data-ta="திருமண வரவேற்பு">Wedding Reception</p>
+
+      <h1 class="names" aria-label="Prasanth and Hajira">
+        <span class="line"><span class="w" data-en="Prasanth" data-ta="பிரசாந்த்">Prasanth</span></span>
+        <span class="line"><span class="w amp">&amp;</span></span>
+        <span class="line"><span class="w" data-en="Hajira" data-ta="ஹாஜிரா">Hajira</span></span>
+      </h1>
+
+      <p class="tagline" data-en="Two souls &middot; One celebration" data-ta="இரு மனங்கள் &middot; ஒரு கொண்டாட்டம்">Two souls &middot; One celebration</p>
+      <p class="hero-date"><span>13</span><i></i><span>12</span><i></i><span>2026</span></p>
+    </div>
+
+    <p class="note hero-note" data-en="you&rsquo;re invited &#9825;" data-ta="அன்புடன் அழைக்கிறோம் &#9825;">you&rsquo;re invited &#9825;</p>
+
+    <div class="scroll-cue" aria-hidden="true"><span data-en="Scroll" data-ta="கீழே">Scroll</span><i></i></div>
+  </section>
+
+  <!-- INVITATION -->
+  <section class="chapter invite" id="invite">
+    <figure class="union" data-reveal>
+      <img src="assets/art/union.webp" width="900" height="674" alt="" loading="lazy">
+      <figcaption class="note union-note" data-en="two traditions, one love &#9825;" data-ta="இரு மரபுகள், ஒரே அன்பு &#9825;">two traditions, one love &#9825;</figcaption>
+    </figure>
+    <h2 class="title" data-reveal data-en="Dear Friends<br>and Well-Wishers," data-ta="அன்புடையீர்,">Dear Friends<br>and Well-Wishers,</h2>
+    <p class="lead" data-reveal
+       data-en="We cordially invite you and your family to join us for our wedding reception and bless the couple on this special occasion."
+       data-ta="எங்கள் திருமண வரவேற்பு விழாவில் தாங்களும் தங்கள் குடும்பத்தினரும் கலந்து கொண்டு எங்களை வாழ்த்தி சிறப்பிக்க அன்புடன் அழைக்கிறோம்.">We cordially invite you and your family to join us for our wedding reception and bless the couple on this special occasion.</p>
+
+    <div class="photo-stage">
+      <img class="photo-peacock" src="assets/art/peacock.webp" alt="">
+      <figure class="photo-frame">
+        <img src="assets/art/couple.webp" alt="Prasanth and Hajira">
+      </figure>
+      <p class="note photo-note" data-en="better together,<br>always &#9825;" data-ta="என்றும்<br>இணைந்தே &#9825;">better together,<br>always &#9825;</p>
+    </div>
+  </section>
+
+  <!-- CELEBRATION -->
+  <section class="chapter celebrate" id="celebrate">
+    <svg class="flight" viewBox="0 0 400 150" aria-hidden="true">
+      <defs>
+        <mask id="flightMask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="190">
+          <path id="flightDraw" d="M-10 44C70 12 122 22 152 62c30 40-30 68-52 34C82 64 160 40 230 62c60 20 100 48 142 38" fill="none" stroke="#fff" stroke-width="10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
+        </mask>
+      </defs>
+      <path id="flightPath" d="M-10 44C70 12 122 22 152 62c30 40-30 68-52 34C82 64 160 40 230 62c60 20 100 48 142 38" fill="none" stroke="#e4c173" stroke-width="1.6" stroke-dasharray="5 7" stroke-linecap="round" mask="url(#flightMask)"/>
+      <g id="plane"><path d="M-15-8 15 0-15 8-9 0z" fill="#e4c173"/><path d="M-9 0h24" stroke="#8a6a22" stroke-width="1" fill="none"/></g>
+    </svg>
+
+    <p class="eyebrow" data-reveal data-en="The Celebration" data-ta="விழா நாள்">The Celebration</p>
+    <h2 class="title" data-reveal data-en="Save the date" data-ta="நாள் &amp; நேரம்">Save the date</h2>
+
+    <div class="date-card" data-reveal>
+      <p class="date-day" data-en="Sunday" data-ta="ஞாயிற்றுக்கிழமை">Sunday</p>
+      <p class="date-num">13</p>
+      <p class="date-month" data-en="December 2026" data-ta="டிசம்பர் 2026">December 2026</p>
+      <svg class="rule rule-sm" aria-hidden="true"><use href="#i-rule"/></svg>
+      <p class="date-time"><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-en="6:00 PM onwards" data-ta="மாலை 6:00 மணி முதல்">6:00 PM onwards</span></p>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="cd"><b id="cdD">00</b><span data-en="Days" data-ta="நாட்கள்">Days</span></div>
+      <div class="cd"><b id="cdH">00</b><span data-en="Hours" data-ta="மணி">Hours</span></div>
+      <div class="cd"><b id="cdM">00</b><span data-en="Minutes" data-ta="நிமிடம்">Minutes</span></div>
+      <div class="cd"><b id="cdS">00</b><span data-en="Seconds" data-ta="விநாடி">Seconds</span></div>
+    </div>
+
+    <a class="btn btn-ghost" id="calBtn" target="_blank" rel="noopener" href="#">
+      <svg aria-hidden="true"><use href="#i-cal"/></svg>
+      <span data-en="Add to calendar" data-ta="நாட்காட்டியில் சேர்">Add to calendar</span>
+    </a>
+  </section>
+
+  <!-- SURPRISE + VENUE -->
+  <section class="chapter surprise" id="surprise">
+    <svg class="rule" data-reveal aria-hidden="true"><use href="#i-rule"/></svg>
+    <h2 class="title" data-reveal data-en="A little surprise<br>awaits" data-ta="ஒரு சிறிய ஆச்சரியம்<br>காத்திருக்கிறது">A little surprise<br>awaits</h2>
+
+    <div class="scratch-stage" data-reveal>
+      <p class="note scratch-note" id="scratchNote" data-en="scratch the heart" data-ta="இதயத்தைத் தேய்த்துப் பாருங்கள்">scratch the heart</p>
+      <div class="scratch" id="scratchCard">
+        <div class="scratch-clip">
+          <div class="scratch-under">
+            <p class="eyebrow tiny" data-en="The venue" data-ta="இடம்">The venue</p>
+            <p class="heart-name" data-en="Vinayaga<br>Mahal" data-ta="விநாயகா<br>மஹால்">Vinayaga<br>Mahal</p>
+            <p class="heart-city" data-en="Thanjavur" data-ta="தஞ்சாவூர்">Thanjavur</p>
+          </div>
+          <canvas id="scratch" aria-label="Heart-shaped scratch card hiding the venue"></canvas>
+        </div>
+        <svg class="heart-line" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true"><path d="M50 90C20 66 2 48 2 27 2 12 13 2 26 2c10 0 19 6 24 15C55 8 64 2 74 2c13 0 24 10 24 25 0 21-18 39-48 63z" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+      </div>
+      <button class="link-btn" id="revealBtn" type="button" data-en="or tap here to reveal" data-ta="அல்லது இங்கே தொடவும்">or tap here to reveal</button>
+    </div>
+
+    <div class="venue" id="venue">
+      <p class="eyebrow v-item" data-en="Venue" data-ta="இடம்">Venue</p>
+      <h2 class="title venue-name v-item" data-en="Vinayaga Mahal" data-ta="விநாயகா மஹால்">Vinayaga Mahal</h2>
+      <p class="addr v-item" data-en="Opp. Medical College Gate,<br>Thanjavur." data-ta="மருத்துவக் கல்லூரி கேட் எதிரில்,<br>தஞ்சாவூர்.">Opp. Medical College Gate,<br>Thanjavur.</p>
+      <a class="btn v-item" id="mapBtn" target="_blank" rel="noopener" href="#">
+        <svg aria-hidden="true"><use href="#i-pin"/></svg>
+        <span data-en="Get directions" data-ta="வழி காட்டு">Get directions</span>
+        <svg class="btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <div class="qr-card v-item" id="qrCard">
+        <div class="qr" id="qr"></div>
+        <p class="eyebrow tiny" data-en="Scan me" data-ta="ஸ்கேன் செய்யவும்">Scan me</p>
+      </div>
+    </div>
+
+    <div class="skyline"><img src="assets/art/skyline.webp" alt=""></div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" id="closing">
+    <img class="seal" src="assets/art/seal.webp" alt="">
+    <h2 class="title closing-title" data-reveal data-en="Your presence<br>makes it special" data-ta="தங்கள் வருகையே<br>எங்கள் பெருமகிழ்ச்சி">Your presence<br>makes it special</h2>
+    <svg class="rule" data-reveal aria-hidden="true"><use href="#i-rule"/></svg>
+    <p class="regards" data-reveal data-en="With regards," data-ta="அன்புடன்,">With regards,</p>
+    <p class="signature" data-reveal data-en="Prasanth &amp; Family" data-ta="பிரசாந்த் &amp; ஹாஜிரா">Prasanth &amp; Family</p>
+
+    <div class="closing-action" data-reveal>
+      <button class="btn btn-light" id="shareBtn" type="button">
+        <svg aria-hidden="true"><use href="#i-share"/></svg>
+        <span data-en="Share invitation" data-ta="அழைப்பைப் பகிர்">Share invitation</span>
+      </button>
+    </div>
+
+    <p class="foot">13 &middot; 12 &middot; 2026 &nbsp;|&nbsp; <span data-en="Thanjavur" data-ta="தஞ்சாவூர்">Thanjavur</span></p>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
