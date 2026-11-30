@@ -172,7 +172,17 @@
     if (p && p.catch) p.catch(() => setMusic(false));
     if (hasGsap) gsap.to(bgm, { volume: MUSIC_VOLUME, duration: 2.2, ease: 'none', overwrite: true });
   }
-  musicBtn.addEventListener('click', () => setMusic(!musicOn));
+  let musicChosen = false;   // once the guest uses the button, their choice is respected
+  musicBtn.addEventListener('click', () => { musicChosen = true; setMusic(!musicOn); });
+  // the very first tap anywhere on the page turns the music on
+  const firstTouch = e => {
+    if (e.target.closest && e.target.closest('#musicBtn')) return;
+    document.removeEventListener('click', firstTouch, true);
+    document.removeEventListener('touchend', firstTouch, true);
+    if (!musicOn && !musicChosen) setMusic(true);
+  };
+  document.addEventListener('click', firstTouch, true);
+  document.addEventListener('touchend', firstTouch, true);
   document.addEventListener('visibilitychange', () => {
     if (!musicOn) return;
     if (document.hidden) bgm.pause(); else bgm.play().catch(() => setMusic(false));
@@ -181,7 +191,7 @@
   function openGate() {
     if (opened) return;
     opened = true;
-    setMusic(true);
+    if (!musicOn && !musicChosen) setMusic(true);
     openBtn.style.animation = 'none';
     if (!animate) {
       gate.style.transition = 'opacity .5s';
@@ -240,6 +250,8 @@
       .to('.arch', { autoAlpha: 0, duration: .6 }, 'walk+=.75');
   }
   openBtn.addEventListener('click', openGate);
+  // a tap anywhere on the door opens it too, not only on the seal
+  $('#stage').addEventListener('click', openGate);
 
   /* ---------- venue reveal (scratch card) ---------- */
   const venue = $('#venue');
