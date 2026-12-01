@@ -438,6 +438,10 @@
     scale: 1, ease: 'none',
     scrollTrigger: { trigger: '.photo-stage', start: 'top 92%', end: 'bottom 40%', scrub: .6 }
   });
+  gsap.fromTo('.photo-peacock', { x: -70, y: 50, rotation: 10, autoAlpha: 0 }, {
+    x: 26, y: -22, rotation: -4, autoAlpha: 1, ease: 'none',
+    scrollTrigger: { trigger: '.photo-stage', start: 'top 80%', end: 'center 40%', scrub: .8 }
+  });
   gsap.from('.photo-note', { autoAlpha: 0, scale: .6, rotation: -24, duration: .8, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.photo-stage', start: 'center 62%' } });
 
   // paper plane follows the dotted route
