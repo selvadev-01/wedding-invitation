@@ -330,7 +330,7 @@ html[lang="ta"] .scroll-cue { font-size: 11.5px; letter-spacing: .04em; }
 /* ---------- invitation ---------- */
 .invite { padding-top: 64px; }
 .invite .title { margin-top: 34px; }
-.union { width: min(62%, 240px); margin: 0 auto; }
+.union { width: min(88%, 350px); margin: 0 auto; }
 .union img { width: 100%; height: auto; }
 .union-note { margin-top: 12px; text-align: center; }
 .lead { margin: 20px auto 0; max-width: 21em; font-size: 20.5px; line-height: 1.5; color: #e6dec9; text-wrap: pretty; }
