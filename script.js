@@ -99,12 +99,12 @@
       petalBox.appendChild(p);
     }
   }
-  function burst(cx, cy, count) {
+  function burst(cx, cy, count, kind) {
     if (!animate) return;
     const box = petalBox.getBoundingClientRect();
     for (let i = 0; i < count; i++) {
       const p = document.createElement('i');
-      p.className = 'petal';
+      p.className = kind ? 'petal ' + kind : 'petal';
       petalBox.appendChild(p);
       const ang = rnd(-Math.PI, 0);
       const dist = rnd(70, 230);
@@ -262,6 +262,7 @@
   function revealVenue() {
     if (revealed) return;
     revealed = true;
+    card.classList.add('is-touched');
     venue.classList.remove('is-locked');
     $('#revealBtn').style.display = 'none';
     const note = $('#scratchNote');
@@ -273,7 +274,7 @@
     const r = card.getBoundingClientRect();
     gsap.to(canvas, { autoAlpha: 0, scale: 1.04, duration: .7, ease: 'power2.out', onComplete: () => canvas.remove() });
     gsap.to(note, { autoAlpha: 0, duration: .3 });
-    if (r.top < window.innerHeight && r.bottom > 0) burst(r.left + r.width / 2, r.top + r.height / 2, 22);
+    if (r.top < window.innerHeight && r.bottom > 0) burst(r.left + r.width / 2, r.top + r.height / 2, 30, 'heart');
     gsap.from('.v-item', { y: 26, autoAlpha: 0, duration: .9, stagger: .11, ease: 'power3.out', delay: .25 });
     ScrollTrigger.refresh();
   }
@@ -296,18 +297,27 @@
         ctx.drawImage(img, (w - img.naturalWidth * s) / 2, (h - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
       } else {
         const g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, '#e9c873'); g.addColorStop(.45, '#b98a2c'); g.addColorStop(.7, '#f1d98f'); g.addColorStop(1, '#a87b22');
+        g.addColorStop(0, '#d9506a'); g.addColorStop(.45, '#a82845'); g.addColorStop(.7, '#e0738a'); g.addColorStop(1, '#8a1e3c');
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       }
       const sheen = ctx.createLinearGradient(0, 0, w, 0);
-      sheen.addColorStop(0, 'rgba(255,255,255,0)'); sheen.addColorStop(.5, 'rgba(255,246,214,.28)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
+      sheen.addColorStop(0, 'rgba(255,255,255,0)'); sheen.addColorStop(.5, 'rgba(255,240,238,.14)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = sheen; ctx.fillRect(0, 0, w, h);
+      // a stitched heart on top of the petals marks where to brush
+      ctx.save();
+      ctx.translate(w * .14, h * .13);
+      ctx.scale(w * .72 / 100, h * .72 / 92);
+      ctx.setLineDash([3.2, 3.2]);
+      ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(255, 244, 240, .9)';
+      ctx.stroke(new Path2D('M50 90C20 66 2 48 2 27 2 12 13 2 26 2c10 0 19 6 24 15C55 8 64 2 74 2c13 0 24 10 24 25 0 21-18 39-48 63z'));
+      ctx.restore();
     }
 
     const foil = new Image();
     const foilReady = () => (foil.complete && foil.naturalWidth ? foil : null);
     foil.onload = () => { if (!started) paint(foil); };
-    foil.src = 'assets/art/foil.webp';
+    foil.src = 'assets/art/petals.webp';
     paint(foilReady());
     window.addEventListener('resize', () => { if (!started && !revealed) paint(foilReady()); });
     window.addEventListener('load', () => { if (!started && !revealed) paint(foilReady()); });
@@ -341,8 +351,14 @@
       // the heart only fills part of its bounding box, so a third of the grid is most of the heart
       if (hit.size / (GX * GY) > .33) revealVenue();
     }
+    // every few strokes a petal is flicked loose from under the finger
+    let strokes = 0;
+    canvas.addEventListener('pointermove', e => {
+      if (last && ++strokes % 7 === 0) burst(e.clientX, e.clientY, 1);
+    });
     canvas.addEventListener('pointerdown', e => {
       started = true;
+      card.classList.add('is-touched');
       try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
       last = null;
       scratchTo(pos(e));
@@ -421,10 +437,6 @@
   gsap.fromTo('.photo-frame img', { scale: 1.16 }, {
     scale: 1, ease: 'none',
     scrollTrigger: { trigger: '.photo-stage', start: 'top 92%', end: 'bottom 40%', scrub: .6 }
-  });
-  gsap.fromTo('.photo-peacock', { x: -70, y: 50, rotation: 10, autoAlpha: 0 }, {
-    x: 26, y: -22, rotation: -4, autoAlpha: 1, ease: 'none',
-    scrollTrigger: { trigger: '.photo-stage', start: 'top 80%', end: 'center 40%', scrub: .8 }
   });
   gsap.from('.photo-note', { autoAlpha: 0, scale: .6, rotation: -24, duration: .8, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.photo-stage', start: 'center 62%' } });
 
