@@ -378,6 +378,31 @@
     .from('.hero-note', { autoAlpha: 0, scale: .6, rotation: -22, duration: .8, ease: 'back.out(1.8)' }, 1.9)
     .from('.scroll-cue', { autoAlpha: 0, y: -8, duration: .8 }, 2.2);
 
+  // Scroll hint: if the guest stays on the hero, the page lifts a little by itself and settles back,
+  // showing there is more below. It stops for good the moment they touch, scroll or press a key.
+  let nudgeTween = null, nudgeTimer = null, nudgesLeft = 3;
+  const stopNudge = () => {
+    nudgesLeft = 0;
+    clearTimeout(nudgeTimer);
+    if (nudgeTween) { nudgeTween.kill(); nudgeTween = null; }
+  };
+  function nudge() {
+    if (nudgesLeft <= 0 || window.scrollY > 4) return;
+    nudgesLeft--;
+    const pos = { y: 0 };
+    nudgeTween = gsap.to(pos, {
+      y: Math.round(window.innerHeight * .2), duration: 1.1, ease: 'power2.inOut', yoyo: true, repeat: 1, repeatDelay: .35,
+      onUpdate: () => window.scrollTo(0, pos.y),
+      onComplete: () => { nudgeTween = null; nudgeTimer = setTimeout(nudge, 3000); }
+    });
+  }
+  // starts as soon as the names are on screen, without waiting for the rest of the intro
+  heroIntro.add(() => {
+    // listen only from here on, so the tap that opened the gate does not cancel the hint
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => window.addEventListener(t, stopNudge, { passive: true }));
+    nudgeTimer = setTimeout(nudge, 150);
+  }, 1.9);
+
   // hero parallax (on other elements than the intro animates, so the two never fight)
   const heroST = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
   gsap.to('.hero-bg', { scale: 1.12, ease: 'none', scrollTrigger: heroST });
